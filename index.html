@@ -32,8 +32,8 @@
       --sep: rgba(255, 255, 255, .07);
 
       --txt: #f2f2f2;
-      --txt2: rgba(242, 242, 242, .50);
-      --txt3: rgba(242, 242, 242, .25);
+      --txt2: rgba(242, 242, 242, .70);
+      --txt3: rgba(242, 242, 242, .48);
       --txt4: rgba(242, 242, 242, .10);
 
       /* Unico "accento" = bianco puro, per CTA primari */
@@ -52,8 +52,8 @@
       --safe-r: env(safe-area-inset-right, 0px);
 
       /* Riserva dedicata sotto la tab bar (base + safe-area bottom) */
-      --tab-h-base: 44px;
-      /* leggermente >48px per iPhone con Home Indicator */
+      --tab-h-base: 58px;
+      /* altezza reale della tab bar */
       --tab-reserve: calc(var(--tab-h-base) + var(--safe-b));
       --f-ui: 'Barlow', system-ui, sans-serif;
       --f-num: 'Barlow Condensed', system-ui, sans-serif;
@@ -261,17 +261,21 @@
 ════════════════════════════════════════ */
     #plan-tabs-wrap {
       flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 12px;
       border-bottom: 1px solid var(--sep)
     }
 
     #plan-tabs {
+      flex: 1;
+      min-width: 0;
       display: flex;
-      align-items: center;
       overflow-x: auto;
       -webkit-overflow-scrolling: touch;
       scrollbar-width: none;
-      padding: 6px 12px 0;
-      gap: 4px
+      gap: 6px
     }
 
     #plan-tabs::-webkit-scrollbar {
@@ -280,112 +284,35 @@
 
     .plan-tab {
       flex-shrink: 0;
-      font-size: 12px;
-      font-weight: 600;
-      padding: 6px 12px 7px;
-      border-radius: var(--r-s) var(--r-s) 0 0;
+      min-height: 36px;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 0 14px;
+      border-radius: 999px;
       background: transparent;
       color: var(--txt3);
-      border: 1px solid transparent;
-      border-bottom: none;
+      border: 1px solid var(--sep);
       cursor: pointer;
       white-space: nowrap;
-      transition: color .15s, background .15s;
-      position: relative
+      transition: color .15s, background .15s
     }
 
     .plan-tab.active {
-      background: var(--c2);
-      color: var(--txt);
-      border-color: var(--sep)
+      background: var(--txt);
+      border-color: var(--txt);
+      color: #000
     }
 
-    .plan-tab.active::after {
-      content: '';
-      position: absolute;
-      bottom: -1px;
-      left: 0;
-      right: 0;
-      height: 1px;
-      background: var(--c2)
-    }
-
-    #btn-new-plan {
+    #btn-plans {
       flex-shrink: 0;
-      width: 26px;
-      height: 26px;
+      width: 36px;
+      height: 36px;
       border-radius: 50%;
       background: var(--c3);
       border: none;
-      color: var(--txt2);
-      cursor: pointer;
-      font-size: 16px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin-left: 4px;
-      margin-bottom: 6px;
-      transition: background .15s, transform .1s
-    }
-
-    #btn-new-plan:active {
-      transform: scale(.88);
-      background: var(--c4);
-      color: var(--txt)
-    }
-
-    #plan-actions {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 8px 14px;
-      flex-shrink: 0;
-      border-bottom: 1px solid var(--sep)
-    }
-
-    #plan-name-display {
-      font-size: 14px;
-      font-weight: 700;
-      flex: 1;
-      min-width: 0;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis
-    }
-
-    .plan-action-btns {
-      display: flex;
-      gap: 6px;
-      flex-shrink: 0
-    }
-
-    #add-row {
-      display: grid;
-      grid-template-columns: 1fr 34px 34px 34px 34px 52px auto;
-      gap: 5px;
-      align-items: center;
-      margin-bottom: 10px
-    }
-
-    .inp {
-      background: var(--c2);
-      border: 1px solid var(--c3);
-      border-radius: var(--r-s);
       color: var(--txt);
-      font-size: 13px;
-      padding: 7px 8px;
-      width: 100%;
-      outline: none;
-      text-align: center
-    }
-
-    .inp:focus {
-      border-color: var(--txt2);
-      box-shadow: 0 0 0 2px rgba(255, 255, 255, .08)
-    }
-
-    #inp-name {
-      text-align: left
+      font-size: 18px;
+      cursor: pointer
     }
 
     .tbl-wrap {
@@ -484,28 +411,31 @@
       display: none
     }
 
-    .peso-cell {
-      cursor: pointer;
-      position: relative
+    /* la tabella deve stare nello schermo, ✕ compresa */
+    th, td { padding-left: 3px !important; padding-right: 3px !important }
+
+    .td-name { width: 100%; max-width: none; white-space: normal; overflow-wrap: anywhere; line-height: 1.25 }
+
+    .td-actions .btn { min-width: 26px; min-height: 30px; padding: 0 }
+
+    .cell-inp {
+      width: 26px;
+      min-height: 30px;
+      padding: 0;
+      background: none;
+      border: 1px solid transparent;
+      border-radius: 7px;
+      outline: none;
+      color: var(--txt);
+      text-align: center;
+      font-family: var(--f-num);
+      font-size: 14px;
+      font-weight: 600
     }
 
-    .peso-cell input {
-      position: absolute;
-      inset: 0;
-      background: var(--c2);
-      border: 1px solid var(--c5);
-      border-radius: var(--r-s);
-      color: var(--txt);
-      font-family: var(--f-num);
-      font-size: 15px;
-      font-weight: 600;
-      text-align: center;
-      padding: 0 4px;
-      width: 100%;
-      height: 100%;
-      display: none;
-      outline: none
-    }
+    .cell-inp.kg { width: 36px }
+
+    .cell-inp:focus { background: var(--c2); border-color: var(--c5) }
 
     /* ════════════════════════════════════════
    BLOCCO 2 — TIMER (compatto, orizzontale)
@@ -653,7 +583,7 @@
       width: 100%;
       background: var(--c1);
       border-radius: var(--r-xl) var(--r-xl) 0 0;
-      padding: 16px 18px calc(var(--safe-b)+14px);
+      padding: 16px 18px 14px;
       transform: translateY(110%);
       transition: transform .28s cubic-bezier(.32, .72, 0, 1);
       border-top: 1px solid var(--sep)
@@ -709,8 +639,19 @@
 
     .field-row {
       display: grid;
-      grid-template-columns: repeat(5, 1fr);
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 8px
+    }
+
+    .field-row.two {
+      grid-template-columns: repeat(2, minmax(0, 1fr))
+    }
+
+    #btn-del-ex {
+      width: 100%;
+      margin-top: 8px;
+      background: transparent;
+      color: var(--txt2)
     }
 
     .sheet-btns {
@@ -733,7 +674,7 @@
       width: 100%;
       background: var(--c1);
       border-radius: var(--r-xl) var(--r-xl) 0 0;
-      padding: 16px 0 calc(var(--safe-b)+14px);
+      padding: 16px 0 14px;
       transform: translateY(110%);
       transition: transform .28s cubic-bezier(.32, .72, 0, 1);
       border-top: 1px solid var(--sep);
@@ -1136,9 +1077,10 @@
       background: none;
       border: none;
       color: var(--txt3);
-      font-size: 13px;
+      font-size: 15px;
       cursor: pointer;
-      padding: 2px 4px;
+      min-width: 36px;
+      min-height: 36px;
       align-self: flex-start;
       transition: color .15s;
     }
@@ -1173,61 +1115,41 @@
       gap: 10px;
     }
 
-    #save-status {
-      font-size: 11px;
-      color: var(--txt3);
-      letter-spacing: .02em;
-      transition: color .3s;
-      flex: 1;
+    #btn-add-ex {
+      min-height: 40px;
+      border: 1px solid var(--c5)
     }
 
-    #save-status.ok {
-      color: var(--txt2);
-    }
-
-    #save-status.err {
-      color: var(--accent2);
-    }
-
-    #btn-save {
+    #save-badge {
       display: flex;
       align-items: center;
       gap: 6px;
-      padding: 8px 16px;
+      min-height: 40px;
+      padding: 8px 14px;
       border-radius: var(--r-m);
-      background: var(--txt);
-      color: #000;
-      font-size: 13px;
-      font-weight: 700;
-      border: none;
-      cursor: pointer;
+      background: var(--c2);
+      border: 1px solid var(--sep);
+      color: var(--txt3);
+      font-size: 12px;
+      font-weight: 600;
       flex-shrink: 0;
-      transition: transform .1s, opacity .1s, background .25s, color .25s;
-    }
-
-    #btn-save:active {
-      transform: scale(.92);
-      opacity: .8;
-    }
-
-    #btn-save.saving {
-      background: var(--c4);
-      color: var(--txt2);
+      user-select: none;
       pointer-events: none;
+      transition: background .25s, color .25s, border-color .25s;
     }
 
-    #btn-save.saved {
+    #save-badge.saved {
       background: var(--c3);
+      border-color: var(--c5);
       color: var(--txt2);
-      pointer-events: none;
     }
 
-    #btn-save svg {
+    #save-badge svg {
       flex-shrink: 0;
       transition: transform .3s;
     }
 
-    #btn-save.saved svg {
+    #save-badge.saved svg {
       transform: scale(1.15);
     }
 
@@ -1240,7 +1162,7 @@
       width: 100%;
       background: var(--c1);
       border-radius: var(--r-xl) var(--r-xl) 0 0;
-      padding: 16px 0 calc(var(--safe-b)+14px);
+      padding: 16px 0 14px;
       transform: translateY(110%);
       transition: transform .28s cubic-bezier(.32, .72, 0, 1);
       border-top: 1px solid var(--sep);
@@ -1533,6 +1455,29 @@
       color: var(--txt3);
       margin-top: 2px;
     }
+
+    #toast {
+      position: fixed;
+      left: 16px;
+      right: 16px;
+      bottom: calc(var(--tab-reserve) + 10px);
+      z-index: 400;
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      min-height: 48px;
+      padding: 6px 8px 6px 16px;
+      border-radius: var(--r-m);
+      background: var(--c4);
+      border: 1px solid var(--c5);
+      font-size: 13px;
+      font-weight: 600
+    }
+
+    #toast.open {
+      display: flex
+    }
   </style>
 </head>
 
@@ -1547,27 +1492,10 @@
   ══════════════════════════════════ -->
     <div class="blk" id="workout-blk">
       <div id="plan-tabs-wrap">
-        <div id="plan-tabs">
-          <button id="btn-new-plan" onclick="openPlansSheet()" title="Gestisci schede">＋</button>
-        </div>
-      </div>
-      <div id="plan-actions">
-        <div id="plan-name-display">Scheda A</div>
-        <div class="plan-action-btns">
-          <button class="btn btn-outline btn-xs" onclick="openPlansSheet()">Schede</button>
-          <button class="btn btn-accent  btn-xs" onclick="openExSheet()">+ Esercizio</button>
-        </div>
+        <div id="plan-tabs"></div>
+        <button id="btn-plans" onclick="openPlansSheet()" aria-label="Gestisci schede">⋯</button>
       </div>
       <div class="blk-body">
-        <div id="add-row">
-          <input class="inp" id="inp-name" type="text" placeholder="Esercizio" autocomplete="off" autocorrect="off" />
-          <input class="inp" id="inp-sets" type="number" placeholder="S" min="1" max="20" />
-          <input class="inp" id="inp-reps-planned" type="text" placeholder="RP es. 5-7" inputmode="text" />
-          <input class="inp" id="inp-reps-done" type="number" placeholder="RE" min="0" max="99" />
-          <input class="inp" id="inp-rir" type="number" placeholder="RIR" min="0" max="5" />
-          <input class="inp" id="inp-weight" type="number" placeholder="kg" min="0" step=".5" />
-          <button class="btn btn-accent btn-xs" onclick="addExercise()" style="white-space:nowrap">Aggiungi</button>
-        </div>
         <div class="tbl-wrap">
           <table id="ex-table">
             <thead>
@@ -1583,21 +1511,19 @@
             </thead>
             <tbody id="ex-body"></tbody>
           </table>
-          <div class="empty-tbl" id="empty-lbl">Nessun esercizio — premi + per iniziare</div>
+          <div class="empty-tbl" id="empty-lbl">Nessun esercizio — tocca “+ Esercizio” per iniziare</div>
         </div>
       </div>
 
-      <!-- Footer salvataggio sessione -->
+      <!-- Footer stato salvataggio automatico -->
       <div id="workout-footer">
-        <span id="save-status">auto-salvato</span>
-        <button id="btn-save" onclick="handleSave()">
-          <!-- Icona floppy/checkmark — cambia via JS -->
+        <button class="btn btn-ghost btn-sm" id="btn-add-ex" onclick="openExSheet()">+ Esercizio</button>
+        <div id="save-badge" role="status" aria-live="polite">
           <svg id="save-icon" width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
-            <path
-              d="M17 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V7l-4-4zm-5 16a3 3 0 1 1 0-6 3 3 0 0 1 0 6zm3-10H5V5h10v4z" />
+            <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z" />
           </svg>
-          <span id="save-label">Salva sessione</span>
-        </button>
+          <span id="save-label">Auto-salvataggio</span>
+        </div>
       </div>
     </div>
 
@@ -1749,19 +1675,25 @@
         <input type="text" id="s-name" placeholder="es. Squat" autocomplete="off" autocorrect="off" />
       </div>
       <div class="field-row">
-        <div class="field"><label>Serie</label><input type="number" id="s-sets" placeholder="4" min="1" max="20" />
-        </div>
-        <div class="field"><label>Rip. previste</label><input type="text" id="s-reps-planned" placeholder="es. 5-7" inputmode="text" /></div>
-        <div class="field"><label>Rip. eseguite</label><input type="number" id="s-reps-done" placeholder="8" min="0" max="99" /></div>
-        <div class="field"><label>RIR</label><input type="number" id="s-rir" placeholder="2" min="0" max="5" /></div>
-        <div class="field"><label>Peso kg</label><input type="number" id="s-weight" placeholder="100" min="0"
-            step=".5" /></div>
+        <div class="field"><label>Serie</label><input type="number" inputmode="numeric" id="s-sets" placeholder="4" min="1" max="20" /></div>
+        <div class="field"><label>Rip. previste</label><input type="text" id="s-reps-planned" placeholder="5-7" /></div>
+        <div class="field"><label>RIR</label><input type="number" inputmode="numeric" id="s-rir" placeholder="2" min="0" max="5" /></div>
+      </div>
+      <div class="field-row two">
+        <div class="field"><label>Rip. fatte</label><input type="number" inputmode="numeric" id="s-reps-done" placeholder="8" min="0" max="99" /></div>
+        <div class="field"><label>Peso kg</label><input type="number" inputmode="decimal" id="s-weight" placeholder="100" min="0" step=".5" /></div>
       </div>
       <div class="sheet-btns">
         <button class="btn btn-ghost btn-md" onclick="closeExSheet()">Annulla</button>
         <button class="btn btn-accent btn-md" onclick="saveExSheet()">Salva</button>
       </div>
+      <button class="btn btn-md" id="btn-del-ex" onclick="deleteFromSheet()">Elimina esercizio</button>
     </div>
+  </div>
+
+  <div id="toast" role="status">
+    <span id="toast-msg"></span>
+    <button class="btn btn-accent btn-sm" id="toast-undo">Annulla</button>
   </div>
 
   <!-- ══════════════════════════════════════════════════════════
@@ -1771,7 +1703,7 @@
     'use strict';
 
     /* ════════════════════════════════════════
-       BLOCCO 1 — SCHEDE (invariato da v3)
+       BLOCCO 1 — SCHEDE
     ════════════════════════════════════════ */
     const LS_PLANS = 'gymhub_v1_plans';
     const LS_ACTIVE = 'gymhub_v1_active';
@@ -1808,21 +1740,18 @@
     function renderTabs() {
       const wrap = document.getElementById('plan-tabs');
       wrap.querySelectorAll('.plan-tab').forEach(t => t.remove());
-      const addBtn = document.getElementById('btn-new-plan');
       plans.forEach(p => {
         const tab = document.createElement('button');
         tab.className = 'plan-tab' + (p.id === activeId ? ' active' : '');
         tab.textContent = p.name;
         tab.onclick = () => switchPlan(p.id);
-        wrap.insertBefore(tab, addBtn);
+        wrap.appendChild(tab);
       });
-      const ap = activePlan();
-      document.getElementById('plan-name-display').textContent = ap.name;
       const at = wrap.querySelector('.plan-tab.active');
       if (at) at.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
     }
     function switchPlan(id) {
-      activeId = id; savePlans(); renderTabs(); renderTable();
+      activeId = id; savePlans(); renderTabs(); renderTable(); syncSaveBadge();
       const blk = document.getElementById('workout-blk');
       blk.style.opacity = '.5'; blk.style.transform = 'scale(.98)';
       requestAnimationFrame(() => {
@@ -1859,101 +1788,104 @@
     function createNewPlan() {
       const name = 'Scheda ' + (PLAN_LETTERS[plans.length] || (plans.length + 1));
       const p = { id: uid(), name, exercises: [] };
-      plans.push(p); activeId = p.id; savePlans(); renderTabs(); renderTable(); renderPlansList();
+      plans.push(p); activeId = p.id; savePlans(); renderTabs(); renderTable(); syncSaveBadge(); renderPlansList();
       setTimeout(() => startRename(p.id), 50);
     }
     function startRename(id) { const item = document.getElementById(`pi-${id}`); if (!item) return; item.classList.add('renaming'); const inp = document.getElementById(`rinp-${id}`); inp.focus(); inp.select(); }
-    function commitRename(id) { const inp = document.getElementById(`rinp-${id}`); const item = document.getElementById(`pi-${id}`); if (!item) return; const val = inp.value.trim(); if (val) { const p = plans.find(x => x.id === id); if (p) { p.name = val; savePlans(); renderTabs(); renderPlansList(); } } item.classList.remove('renaming'); }
+    function commitRename(id) {
+      const inp = document.getElementById(`rinp-${id}`);
+      const item = document.getElementById(`pi-${id}`);
+      if (!item) return;
+      const val = inp.value.trim();
+      if (val) {
+        const p = plans.find(x => x.id === id);
+        if (p) {
+          p.name = val;
+          savePlans(); renderTabs(); renderPlansList();
+          if (id === activeId) autoSaveSession({ createIfMissing: false });
+        }
+      }
+      item.classList.remove('renaming');
+    }
     function cancelRename(id) { const item = document.getElementById(`pi-${id}`); const p = plans.find(x => x.id === id); if (item && p) { document.getElementById(`rinp-${id}`).value = p.name; item.classList.remove('renaming'); } }
-    function deletePlan(id) { if (plans.length <= 1) return; const idx = plans.findIndex(p => p.id === id); plans.splice(idx, 1); if (activeId === id) activeId = plans[Math.max(0, idx - 1)].id; savePlans(); renderTabs(); renderTable(); renderPlansList(); }
+    let toastTimer = null;
+    function showToast(msg, undo) {
+      const t = document.getElementById('toast'), b = document.getElementById('toast-undo');
+      document.getElementById('toast-msg').textContent = msg;
+      b.style.display = undo ? '' : 'none';
+      b.onclick = () => { t.classList.remove('open'); undo(); };
+      t.classList.add('open');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => t.classList.remove('open'), undo ? 5000 : 2500);
+    }
+
+    function deletePlan(id) {
+      if (plans.length <= 1) return;
+      const idx = plans.findIndex(p => p.id === id);
+      const [removed] = plans.splice(idx, 1);
+      const wasActive = activeId === id;
+      if (wasActive) activeId = plans[Math.max(0, idx - 1)].id;
+      savePlans(); renderTabs(); renderTable(); syncSaveBadge(); renderPlansList();
+      showToast(`“${removed.name}” eliminata`, () => {
+        plans.splice(idx, 0, removed);
+        if (wasActive) activeId = removed.id;
+        savePlans(); renderTabs(); renderTable(); syncSaveBadge(); renderPlansList();
+      });
+    }
 
     function renderTable() {
-      const exercises = getExercises(); const tbody = document.getElementById('ex-body'); const empty = document.getElementById('empty-lbl');
-      if (exercises.length === 0) { tbody.innerHTML = ''; empty.style.display = 'block'; return; }
-      empty.style.display = 'none';
-      tbody.innerHTML = exercises.map((ex, i) => `
-    <tr id="row-${i}">
+      const exercises = getExercises();
+      document.getElementById('empty-lbl').style.display = exercises.length ? 'none' : 'block';
+      const val = v => v === '—' ? '' : esc(v);
+      const cell = (i, key, v, mode, cls, label) =>
+        `<input class="cell-inp ${cls}" type="text" inputmode="${mode}" aria-label="${label}" placeholder="—" value="${val(v)}" onfocus="this.select()" onchange="commitField(${i},'${key}',this)" onkeydown="if(event.key==='Enter')this.blur()"/>`;
+      document.getElementById('ex-body').innerHTML = exercises.map((ex, i) => `
+    <tr>
       <td class="td-name">${esc(ex.name)}</td>
       <td><span class="td-val">${esc(ex.sets)}</span></td>
       <td><span class="td-val">${esc(ex.repsPlanned ?? ex.reps ?? '—')}</span></td>
-      <td class="peso-cell" id="repsdone-${i}" onclick="editRepsDoneInline(${i})">
-        <span class="td-val">${esc(ex.repsDone ?? ex.reps ?? '—')}</span>
-        <input type="number" min="0" max="99" id="repsdone-inp-${i}"
-          onblur="commitRepsDone(${i})" onkeydown="if(event.key==='Enter')commitRepsDone(${i})" onclick="event.stopPropagation()"/>
-      </td>
+      <td>${cell(i, 'repsDone', ex.repsDone ?? ex.reps ?? '—', 'numeric', '', 'Ripetizioni eseguite')}</td>
       <td><span class="badge-rir">${esc(ex.rir)}</span></td>
-      <td class="peso-cell td-peso" id="peso-${i}" onclick="editPesoInline(${i})">
-        <span class="td-val">${esc(ex.weight)}<small style="font-size:9px;color:var(--txt3);margin-left:2px">kg</small></span>
-        <input type="number" step=".5" min="0" id="peso-inp-${i}"
-          onblur="commitPeso(${i})" onkeydown="if(event.key==='Enter')commitPeso(${i})" onclick="event.stopPropagation()"/>
-      </td>
-      <td class="td-actions">
-        <button class="btn btn-outline btn-xs" onclick="openExSheet(${i})">✏</button>
-        <button class="btn btn-red    btn-xs" onclick="delEx(${i})">✕</button>
-      </td>
+      <td style="white-space:nowrap">${cell(i, 'weight', ex.weight, 'decimal', 'kg', 'Peso in kg')}<small style="font-size:9px;color:var(--txt3)">kg</small></td>
+      <td><div class="td-actions">
+        <button class="btn btn-outline btn-xs" onclick="openExSheet(${i})" aria-label="Modifica">✏</button>
+        <button class="btn btn-red btn-xs" onclick="delEx(${i})" aria-label="Elimina">✕</button>
+      </div></td>
     </tr>`).join('');
     }
-    function addExercise() {
-      const name = document.getElementById('inp-name').value.trim();
-      const sets = document.getElementById('inp-sets').value || '—';
-      const repsPlannedRaw = document.getElementById('inp-reps-planned').value.trim();
-      const repsPlanned = repsPlannedRaw || '—';
-      const repsDone = document.getElementById('inp-reps-done').value || '—';
-      const rir = document.getElementById('inp-rir').value !== '' ? document.getElementById('inp-rir').value : '—';
-      const weight = document.getElementById('inp-weight').value || '—';
-      if (!name) { document.getElementById('inp-name').style.borderColor = 'var(--txt2)'; document.getElementById('inp-name').focus(); return; }
-      if (!isValidPlannedReps(repsPlanned)) {
-        const inp = document.getElementById('inp-reps-planned');
-        inp.style.borderColor = 'var(--txt2)';
-        inp.focus();
-        return;
-      }
-      if (!isNumericOrDash(repsDone)) {
-        const inp = document.getElementById('inp-reps-done');
-        inp.style.borderColor = 'var(--txt2)';
-        inp.focus();
-        return;
-      }
-      if (!isNumericOrDash(rir)) {
-        const inp = document.getElementById('inp-rir');
-        inp.style.borderColor = 'var(--txt2)';
-        inp.focus();
-        return;
-      }
-      document.getElementById('inp-name').style.borderColor = '';
-      document.getElementById('inp-reps-planned').style.borderColor = '';
-      document.getElementById('inp-reps-done').style.borderColor = '';
-      document.getElementById('inp-rir').style.borderColor = '';
-      getExercises().push({ name, sets, repsPlanned, repsDone, rir, weight }); savePlans(); renderTable();
-      ['inp-name', 'inp-sets', 'inp-reps-planned', 'inp-reps-done', 'inp-rir', 'inp-weight'].forEach(id => { document.getElementById(id).value = ''; });
-      document.getElementById('inp-name').focus();
-    }
-    function delEx(i) { getExercises().splice(i, 1); savePlans(); renderTable(); }
-    function editPesoInline(i) { const inp = document.getElementById(`peso-inp-${i}`); inp.style.display = 'block'; inp.value = getExercises()[i].weight !== '—' ? getExercises()[i].weight : ''; inp.focus(); inp.select(); }
-    function commitPeso(i) {
-      const inp = document.getElementById(`peso-inp-${i}`);
-      const val = inp.value.trim();
-      getExercises()[i].weight = val !== '' ? val : '—';
-      savePlans();
-      inp.style.display = 'none';
-      renderTable();
-    }
-    function editRepsDoneInline(i) {
-      const inp = document.getElementById(`repsdone-inp-${i}`);
+    /* Modifica diretta: niente re-render, così il tap sul campo successivo non va perso */
+    function commitField(i, key, inp) {
       const ex = getExercises()[i];
-      const current = ex.repsDone ?? ex.reps;
-      inp.style.display = 'block';
-      inp.value = current !== '—' ? current : '';
-      inp.focus();
-      inp.select();
-    }
-    function commitRepsDone(i) {
-      const inp = document.getElementById(`repsdone-inp-${i}`);
-      const val = inp.value.trim();
-      getExercises()[i].repsDone = val !== '' ? val : '—';
+      const raw = inp.value.trim().replace(',', '.');
+      const ok = raw === '' || (key === 'weight' ? /^\d+(\.\d+)?$/ : /^\d+$/).test(raw);
+      if (!ok) {
+        const prev = key === 'repsDone' ? (ex.repsDone ?? ex.reps ?? '—') : ex.weight;
+        inp.value = prev === '—' ? '' : prev;
+        showToast('Inserisci solo numeri');
+        return;
+      }
+      const prev = key === 'repsDone' ? (ex.repsDone ?? ex.reps ?? '—') : ex.weight;
+      const next = raw || '—';
+      inp.value = raw;
+      if (next === prev) return;
+      ex[key] = next;
       savePlans();
-      inp.style.display = 'none';
-      renderTable();
+      autoSaveSession({ createIfMissing: true });
+    }
+    function deleteFromSheet() {
+      const idx = parseInt(document.getElementById('edit-idx').value);
+      if (idx >= 0) { closeExSheet(); delEx(idx); }
+    }
+    function delEx(i) {
+      const plan = activePlan();
+      const [removed] = plan.exercises.splice(i, 1);
+      savePlans(); renderTable();
+      autoSaveSession({ createIfMissing: false });
+      showToast(`“${removed.name}” eliminato`, () => {
+        plan.exercises.splice(i, 0, removed);
+        savePlans(); renderTable();
+        autoSaveSession({ createIfMissing: false });
+      });
     }
     function openExSheet(editIdx = -1) {
       document.getElementById('edit-idx').value = editIdx;
@@ -1968,8 +1900,9 @@
         document.getElementById('s-weight').value = ex.weight !== '—' ? ex.weight : '';
       }
       else { ['s-name', 's-sets', 's-reps-planned', 's-reps-done', 's-rir', 's-weight'].forEach(id => { document.getElementById(id).value = ''; }); }
+      document.getElementById('btn-del-ex').style.display = editIdx >= 0 ? '' : 'none';
       document.getElementById('ex-overlay').classList.add('open');
-      setTimeout(() => document.getElementById('s-name').focus(), 300);
+      if (editIdx < 0) setTimeout(() => document.getElementById('s-name').focus(), 300);
     }
     function closeExSheet() { document.getElementById('ex-overlay').classList.remove('open'); }
     function handleExOverlay(e) { if (e.target === document.getElementById('ex-overlay')) closeExSheet(); }
@@ -2011,28 +1944,23 @@
         weight: document.getElementById('s-weight').value || '—'
       };
       const idx = parseInt(document.getElementById('edit-idx').value);
+      const prev = idx >= 0 ? getExercises()[idx] : null;
       if (idx >= 0) { getExercises()[idx] = ex; } else { getExercises().push(ex); }
       savePlans(); renderTable(); closeExSheet();
+      const changedPerf = prev && (
+        ex.weight !== prev.weight ||
+        ex.repsDone !== (prev.repsDone ?? prev.reps ?? '—')
+      );
+      autoSaveSession({ createIfMissing: Boolean(changedPerf) });
     }
     loadPlans(); renderTabs(); renderTable();
 
     /* ════════════════════════════════════════
-       SALVATAGGIO SESSIONE
+       SALVATAGGIO AUTOMATICO SESSIONE
        ─────────────────────────────────────
-       I dati sono già persistiti in tempo reale
-       su localStorage ad ogni modifica (savePlans).
-       handleSave crea uno SNAPSHOT con timestamp
-       della scheda corrente — utile per lo storico
-       e per confrontare le sessioni nel tempo.
-    
-       Struttura snapshot salvata:
-       {
-         id:        string  — uid univoco
-         ts:        number  — timestamp Unix ms
-         planId:    string  — id scheda
-         planName:  string  — nome scheda al momento del salvataggio
-         exercises: Array   — copia degli esercizi con i pesi usati
-       }
+       Crea o aggiorna la sessione odierna per
+       la scheda attiva ogni volta che modifichi
+       una cella (Rep E / Peso) o avvii il timer.
        Chiave localStorage: 'gymhub_v1_sessions'
     ════════════════════════════════════════ */
     const LS_SESSIONS = 'gymhub_v1_sessions';
@@ -2045,91 +1973,80 @@
       localStorage.setItem(LS_SESSIONS, JSON.stringify(sessions));
     }
 
-    /* Stato UI del pulsante salva */
+    function isSameLocalDay(tsA, tsB) {
+      const a = new Date(tsA), b = new Date(tsB);
+      return a.getFullYear() === b.getFullYear()
+        && a.getMonth() === b.getMonth()
+        && a.getDate() === b.getDate();
+    }
+
+    function findTodaySessionIndex(sessions, planId, now = Date.now()) {
+      return sessions.findIndex(s => s.planId === planId && isSameLocalDay(s.ts, now));
+    }
+
     let saveTimer = null;
     function setSaveState(state) {
-      const btn = document.getElementById('btn-save');
+      const badge = document.getElementById('save-badge');
       const lbl = document.getElementById('save-label');
-      const icon = document.getElementById('save-icon');
-      const status = document.getElementById('save-status');
+      if (!badge || !lbl) return;
 
-      // Reset classi
-      btn.classList.remove('saving', 'saved');
+      clearTimeout(saveTimer);
+      badge.classList.remove('saved');
 
-      if (state === 'idle') {
-        // Icona floppy disk
-        icon.innerHTML = '<path d="M17 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V7l-4-4zm-5 16a3 3 0 1 1 0-6 3 3 0 0 1 0 6zm3-10H5V5h10v4z"/>';
-        lbl.textContent = 'Salva sessione';
-        status.textContent = 'auto-salvato';
-        status.className = '';
-      }
-      else if (state === 'saving') {
-        btn.classList.add('saving');
-        // Icona spinner simulata con puntini
-        icon.innerHTML = '<circle cx="12" cy="12" r="3"/><circle cx="19" cy="12" r="3"/><circle cx="5" cy="12" r="3"/>';
-        lbl.textContent = 'Salvataggio…';
-        status.textContent = '';
-        status.className = '';
-      }
-      else if (state === 'saved') {
-        btn.classList.add('saved');
-        // Icona checkmark
-        icon.innerHTML = '<path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/>';
-        lbl.textContent = 'Salvato';
-        status.textContent = 'sessione registrata ✓';
-        status.className = 'ok';
-      }
-      else if (state === 'empty') {
-        // Nessun esercizio — errore leggero
-        status.textContent = 'aggiungi almeno un esercizio';
-        status.className = 'err';
-        // Shake del bottone
-        btn.style.transform = 'translateX(-4px)';
-        setTimeout(() => { btn.style.transform = 'translateX(4px)'; }, 80);
-        setTimeout(() => { btn.style.transform = ''; }, 160);
+      if (state === 'saved') {
+        badge.classList.add('saved');
+        lbl.textContent = 'Salvata ora';
+        saveTimer = setTimeout(() => setSaveState('today'), 2200);
+      } else if (state === 'today') {
+        badge.classList.add('saved');
+        lbl.textContent = 'Salvata oggi';
+      } else {
+        lbl.textContent = 'Auto-salvataggio';
       }
     }
 
-    /**
-     * handleSave — cattura snapshot della scheda corrente e lo
-     * archivia in localStorage con timestamp.
-     * Simula una latenza asincrona di 600ms (mock API).
-     */
-    async function handleSave() {
+    function syncSaveBadge() {
+      const plan = activePlan();
+      const hasToday = findTodaySessionIndex(loadSessions(), plan.id) >= 0;
+      setSaveState(hasToday ? 'today' : 'idle');
+    }
+
+    function autoSaveSession({ createIfMissing = true } = {}) {
       const plan = activePlan();
       const exercises = plan.exercises;
-
-      // Validazione: almeno un esercizio
       if (!exercises || exercises.length === 0) {
-        setSaveState('empty');
-        clearTimeout(saveTimer);
-        saveTimer = setTimeout(() => setSaveState('idle'), 2500);
+        syncSaveBadge();
         return;
       }
 
-      setSaveState('saving');
-
-      // Snapshot della sessione corrente
-      const snapshot = {
-        id: uid(),
-        ts: Date.now(),
-        planId: plan.id,
-        planName: plan.name,
-        exercises: exercises.map(ex => ({ ...ex })), // copia shallow
-      };
-
-      // ── Mock API: simula latenza di rete ──
-      await new Promise(resolve => setTimeout(resolve, 600));
-
-      // Persisti snapshot
+      const now = Date.now();
       const sessions = loadSessions();
-      sessions.unshift(snapshot);            // più recente prima
-      if (sessions.length > 50) sessions.length = 50; // cap 50 sessioni
-      saveSessions(sessions);
+      const idx = findTodaySessionIndex(sessions, plan.id, now);
 
+      if (idx >= 0) {
+        const updated = {
+          ...sessions[idx],
+          ts: now,
+          planName: plan.name,
+          exercises: exercises.map(ex => ({ ...ex }))
+        };
+        sessions.splice(idx, 1);
+        sessions.unshift(updated);
+      } else if (createIfMissing) {
+        sessions.unshift({
+          id: uid(),
+          ts: now,
+          planId: plan.id,
+          planName: plan.name,
+          exercises: exercises.map(ex => ({ ...ex }))
+        });
+        if (sessions.length > 50) sessions.length = 50;
+      } else {
+        return;
+      }
+
+      saveSessions(sessions);
       setSaveState('saved');
-      clearTimeout(saveTimer);
-      saveTimer = setTimeout(() => setSaveState('idle'), 2800);
     }
 
     /* ── Storico sessioni sheet ── */
@@ -2149,7 +2066,7 @@
       const list = document.getElementById('history-list');
 
       if (sessions.length === 0) {
-        list.innerHTML = '<div class="history-empty">Nessuna sessione salvata.<br>Premi "Salva sessione" per iniziare.</div>';
+        list.innerHTML = '<div class="history-empty">Nessuna sessione salvata.<br>Modifica una cella o avvia il timer per iniziare.</div>';
         return;
       }
 
@@ -2174,8 +2091,8 @@
       }).join('');
     }
 
-    /* Aggiorna status al caricamento */
-    setSaveState('idle');
+    /* Aggiorna badge al caricamento */
+    syncSaveBadge();
 
     /* ════════════════════════════════════════
        NAVIGAZIONE TAB
@@ -2317,7 +2234,7 @@
         <svg width="48" height="48" viewBox="0 0 24 24" fill="currentColor">
           <path d="M13 3a9 9 0 0 0-9 9H1l3.89 3.89.07.14L9 12H6c0-3.87 3.13-7 7-7s7 3.13 7 7-3.13 7-7 7c-1.93 0-3.68-.79-4.94-2.06l-1.42 1.42A8.954 8.954 0 0 0 13 21a9 9 0 0 0 0-18zm-1 5v5l4.28 2.54.72-1.21-3.5-2.08V8H12z"/>
         </svg>
-        <div>Nessuna sessione salvata.<br>Torna in Allenamento e premi <em>Salva sessione</em>.</div>
+        <div>Nessuna sessione salvata.<br>Torna in Allenamento e modifica una cella o avvia il timer.</div>
       </div>`;
         return;
       }
@@ -2344,7 +2261,7 @@
         <span class="session-ex-label">set</span>
         <span class="session-ex-val">${esc(ex.sets)}</span>
         <span class="session-ex-label">×</span>
-        <span class="session-ex-val">${esc(ex.repsDone ?? ex.reps ?? '—')}${ex.weight && ex.weight !== '—' ? ' · ' + ex.weight + 'kg' : ''}</span>
+        <span class="session-ex-val">${esc(ex.repsDone ?? ex.reps ?? '—')}${ex.weight && ex.weight !== '—' ? ' · ' + esc(ex.weight) + 'kg' : ''}</span>
       </div>`).join('');
 
         return `
@@ -2362,9 +2279,20 @@
     }
 
     function deleteSession(id) {
-      const sessions = loadSessions().filter(s => s.id !== id);
+      const sessions = loadSessions();
+      const idx = sessions.findIndex(s => s.id === id);
+      if (idx < 0) return;
+      const [removed] = sessions.splice(idx, 1);
       saveSessions(sessions);
       renderHistoryPage();
+      syncSaveBadge();
+      showToast('Sessione eliminata', () => {
+        const now = loadSessions();
+        now.splice(idx, 0, removed);
+        saveSessions(now);
+        renderHistoryPage();
+        syncSaveBadge();
+      });
     }
 
     /* ════════════════════════════════════════
@@ -2440,7 +2368,7 @@
         <svg width="48" height="48" viewBox="0 0 24 24" fill="currentColor">
           <path d="M3.5 18.49l6-6.01 4 4L22 6.92l-1.41-1.41-7.09 7.97-4-4L2 16.99z"/>
         </svg>
-        <div>Nessun dato disponibile.<br>Salva sessioni con pesi per vedere i grafici.</div>
+        <div>Nessun dato disponibile.<br>Le sessioni con pesi compaiono qui automaticamente.</div>
       </div>`;
         info.innerHTML = '';
         return;
@@ -2680,8 +2608,20 @@
     /* ════════════════════════════════════════
        BLOCCO 2 — TIMER
     ════════════════════════════════════════ */
-    let tmrTotal = 60, tmrLeft = 60, tmrTick = null, tmrRunning = false, audioCtx = null;
+    const LS_TIMER = 'gymhub_v1_timer';
+    let tmrTotal = 60, tmrLeft = 60, tmrTick = null, tmrRunning = false, tmrEnd = 0, audioCtx = null;
     const CIRC = 2 * Math.PI * 32; // r=32 → ≈201.06
+
+    function saveTimerState() {
+      try {
+        localStorage.setItem(LS_TIMER, JSON.stringify({
+          total: tmrTotal,
+          left: tmrLeft,
+          running: tmrRunning,
+          end: tmrEnd
+        }));
+      } catch { }
+    }
 
     /* ── Wake Lock — schermo acceso mentre il timer è attivo ──
        Screen Wake Lock API (supportata da Safari 16.4+/iOS 16.4+).
@@ -2697,12 +2637,24 @@
     function releaseWakeLock() {
       try { if (wakeLock) { wakeLock.release(); wakeLock = null; } } catch { }
     }
-    // Riacquisisce il lock se la pagina torna in foreground durante il timer
-    document.addEventListener('visibilitychange', () => {
-      if (document.visibilityState === 'visible' && tmrRunning) acquireWakeLock();
-    });
 
-    function ensureCtx() { if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)(); }
+    // Riallinea subito il timer quando l'app torna visibile dal background
+    function syncTimerFromBackground() {
+      if (document.visibilityState === 'hidden') return;
+      if (tmrRunning) {
+        acquireWakeLock();
+        timerTick();
+        if (tmrRunning && !tmrTick) tmrTick = setInterval(timerTick, 250);
+      }
+    }
+    document.addEventListener('visibilitychange', syncTimerFromBackground);
+    window.addEventListener('pageshow', syncTimerFromBackground);
+    window.addEventListener('focus', syncTimerFromBackground);
+
+    function ensureCtx() {
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      if (audioCtx.state === 'suspended') audioCtx.resume().catch(() => { });
+    }
     function beep(freq = 880, dur = .55) { try { ensureCtx(); const o = audioCtx.createOscillator(), g = audioCtx.createGain(); o.connect(g); g.connect(audioCtx.destination); o.frequency.value = freq; o.type = 'sine'; g.gain.setValueAtTime(.55, audioCtx.currentTime); g.gain.exponentialRampToValueAtTime(.001, audioCtx.currentTime + dur); o.start(); o.stop(audioCtx.currentTime + dur); } catch { } }
     function fmtTime(s) { return String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0'); }
     function updateTimerUI() {
@@ -2715,32 +2667,96 @@
       lbl.textContent = tmrRunning ? (tmrLeft <= 5 ? '— urgente' : '● in corso') : (tmrLeft === 0 ? '✓ fine' : 'pronto');
       document.getElementById('btn-timer').textContent = tmrRunning ? '⏸ Pausa' : '▶ Start';
       document.getElementById('btn-timer').className = 'btn btn-sm ' + (tmrRunning ? 'btn-red' : 'btn-green');
+      document.title = tmrRunning ? `${fmtTime(tmrLeft)} · GymHub` : 'GymHub';
     }
-    function setTimer(sec) { ensureCtx(); stopTimer(); tmrTotal = sec; tmrLeft = sec; updateTimerUI(); }
+    function onTimerFinished() {
+      beep(880, .3); setTimeout(() => beep(1100, .3), 320); setTimeout(() => beep(1320, .5), 640);
+      if ('vibrate' in navigator) navigator.vibrate([150, 80, 150, 80, 300]);
+      const el = document.getElementById('timer-num');
+      el.classList.add('done');
+      setTimeout(() => el.classList.remove('done'), 2500);
+    }
+    function setTimer(sec) {
+      ensureCtx();
+      clearInterval(tmrTick); tmrTick = null;
+      tmrRunning = false; tmrEnd = 0;
+      releaseWakeLock();
+      tmrTotal = sec; tmrLeft = sec;
+      saveTimerState();
+      updateTimerUI();
+    }
     function timerStartPause() {
       ensureCtx();
       if (tmrRunning) { stopTimer(); return; }
       if (tmrLeft <= 0) tmrLeft = tmrTotal;
       tmrRunning = true;
+      tmrEnd = Date.now() + tmrLeft * 1000;
+      saveTimerState();
       acquireWakeLock();   // ← schermo acceso
       updateTimerUI();
-      tmrTick = setInterval(() => {
-        tmrLeft--; updateTimerUI();
-        if (tmrLeft <= 0) {
-          stopTimer();
-          beep(880, .3); setTimeout(() => beep(1100, .3), 320); setTimeout(() => beep(1320, .5), 640);
-          if ('vibrate' in navigator) navigator.vibrate([150, 80, 150, 80, 300]);
-          const el = document.getElementById('timer-num'); el.classList.add('done'); setTimeout(() => el.classList.remove('done'), 2500);
-        }
-      }, 1000);
+      clearInterval(tmrTick);
+      tmrTick = setInterval(timerTick, 250);
+      autoSaveSession({ createIfMissing: true });
+    }
+    function timerTick() {
+      if (!tmrRunning) return;
+      const left = Math.max(0, Math.ceil((tmrEnd - Date.now()) / 1000));
+      if (left === tmrLeft && left > 0) return;
+      tmrLeft = left;
+      if (left > 0) { updateTimerUI(); return; }
+      stopTimer();
+      onTimerFinished();
     }
     function stopTimer() {
-      clearInterval(tmrTick); tmrRunning = false;
+      clearInterval(tmrTick); tmrTick = null;
+      tmrRunning = false; tmrEnd = 0;
       releaseWakeLock();   // ← schermo torna normale
+      saveTimerState();
       updateTimerUI();
     }
-    function timerReset() { stopTimer(); tmrLeft = tmrTotal; updateTimerUI(); }
-    updateTimerUI();
+    function timerReset() {
+      clearInterval(tmrTick); tmrTick = null;
+      tmrRunning = false; tmrEnd = 0;
+      releaseWakeLock();
+      tmrLeft = tmrTotal;
+      saveTimerState();
+      updateTimerUI();
+    }
+    function restoreTimerState() {
+      let saved = null;
+      try { saved = JSON.parse(localStorage.getItem(LS_TIMER)); } catch { }
+      if (!saved || typeof saved !== 'object') { updateTimerUI(); return; }
+
+      const total = Number(saved.total);
+      const left = Number(saved.left);
+      const end = Number(saved.end);
+      if (Number.isFinite(total) && total > 0) tmrTotal = total;
+
+      if (saved.running && Number.isFinite(end) && end > 0) {
+        const remaining = Math.max(0, Math.ceil((end - Date.now()) / 1000));
+        tmrEnd = end;
+        tmrLeft = remaining;
+        if (remaining > 0) {
+          tmrRunning = true;
+          acquireWakeLock();
+          updateTimerUI();
+          clearInterval(tmrTick);
+          tmrTick = setInterval(timerTick, 250);
+        } else {
+          tmrRunning = false;
+          tmrEnd = 0;
+          saveTimerState();
+          updateTimerUI();
+          onTimerFinished();
+        }
+      } else {
+        tmrRunning = false;
+        tmrEnd = 0;
+        if (Number.isFinite(left) && left >= 0) tmrLeft = Math.min(left, tmrTotal);
+        updateTimerUI();
+      }
+    }
+    restoreTimerState();
 
     /* ════════════════════════════════════════
        SERVICE WORKER
