@@ -168,7 +168,7 @@
       overflow-y: auto;
       overflow-x: hidden;
       -webkit-overflow-scrolling: touch;
-      padding: 10px 12px;
+      padding: 6px 10px;
       min-height: 0;
     }
 
@@ -334,7 +334,7 @@
       letter-spacing: .1em;
       text-transform: uppercase;
       color: var(--txt3);
-      padding: 4px 8px 6px;
+      padding: 3px 3px 4px;
       text-align: center;
       position: sticky;
       top: 0;
@@ -360,7 +360,7 @@
     }
 
     td {
-      padding: 6px 7px;
+      padding: 3px;
       vertical-align: middle;
       text-align: center
     }
@@ -370,7 +370,7 @@
     }
 
     .td-name {
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 600;
       max-width: 100px;
       overflow: hidden;
@@ -379,7 +379,7 @@
 
     .td-val {
       font-family: var(--f-num);
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 600
     }
 
@@ -414,22 +414,50 @@
     /* la tabella deve stare nello schermo, ✕ compresa */
     th, td { padding-left: 3px !important; padding-right: 3px !important }
 
-    .td-name { width: 100%; max-width: none; white-space: normal; overflow-wrap: anywhere; line-height: 1.25 }
+    .td-name {
+      width: 100%;
+      max-width: none;
+      white-space: normal;
+      overflow-wrap: anywhere;
+      line-height: 1.15;
+      cursor: grab;
+      -webkit-touch-callout: none;
+      -webkit-user-select: none;
+      user-select: none;
+    }
 
-    .td-actions .btn { min-width: 26px; min-height: 30px; padding: 0 }
+    tbody.reordering tr {
+      -webkit-user-select: none;
+      user-select: none;
+    }
+
+    tbody tr.drag-active {
+      background: var(--c3);
+      outline: 1px solid var(--c5);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, .55);
+      position: relative;
+      z-index: 2;
+    }
+
+    tbody tr.drag-active .td-name {
+      cursor: grabbing;
+      color: var(--accent);
+    }
+
+    .td-actions .btn { min-width: 24px; min-height: 24px; padding: 0 }
 
     .cell-inp {
-      width: 26px;
-      min-height: 30px;
+      width: 25px;
+      min-height: 24px;
       padding: 0;
       background: none;
       border: 1px solid transparent;
-      border-radius: 7px;
+      border-radius: 6px;
       outline: none;
       color: var(--txt);
       text-align: center;
       font-family: var(--f-num);
-      font-size: 14px;
+      font-size: 13px;
       font-weight: 600
     }
 
@@ -1030,9 +1058,12 @@
       font-size: 11px;
       color: var(--txt3);
       font-family: var(--f-num);
-      white-space: nowrap;
-      flex-shrink: 0;
       margin-top: 2px;
+    }
+
+    .session-card-vol {
+      color: var(--txt2);
+      font-weight: 700;
     }
 
     .session-card-exlist {
@@ -1840,7 +1871,7 @@
       const cell = (i, key, v, mode, cls, label) =>
         `<input class="cell-inp ${cls}" type="text" inputmode="${mode}" aria-label="${label}" placeholder="—" value="${val(v)}" onfocus="this.select()" onchange="commitField(${i},'${key}',this)" onkeydown="if(event.key==='Enter')this.blur()"/>`;
       document.getElementById('ex-body').innerHTML = exercises.map((ex, i) => `
-    <tr>
+    <tr data-idx="${i}">
       <td class="td-name">${esc(ex.name)}</td>
       <td><span class="td-val">${esc(ex.sets)}</span></td>
       <td><span class="td-val">${esc(ex.repsPlanned ?? ex.reps ?? '—')}</span></td>
@@ -1853,6 +1884,175 @@
       </div></td>
     </tr>`).join('');
     }
+
+    /* ── Riordino esercizi con pressione prolungata sul nome ── */
+    (function initExerciseReorder() {
+      const tbody = document.getElementById('ex-body');
+      const scroller = document.querySelector('#workout-blk .blk-body');
+      if (!tbody || !scroller) return;
+
+      const HOLD_MS = 280;
+      const MOVE_TOLERANCE = 8;
+      let holdTimer = null;
+      let drag = null; // { active, mode, row, startIdx, currentIdx, startX, startY, lastY, autoScrollRaf }
+
+      function clearHoldTimer() {
+        if (holdTimer) { clearTimeout(holdTimer); holdTimer = null; }
+      }
+
+      function stopAutoScroll() {
+        if (drag && drag.autoScrollRaf) {
+          cancelAnimationFrame(drag.autoScrollRaf);
+          drag.autoScrollRaf = 0;
+        }
+      }
+
+      function moveRowToY(clientY) {
+        if (!drag || !drag.active) return;
+        drag.lastY = clientY;
+        const siblings = [...tbody.children].filter(r => r !== drag.row);
+        let newIdx = 0;
+        for (const row of siblings) {
+          const rect = row.getBoundingClientRect();
+          if (clientY > rect.top + rect.height / 2) newIdx++;
+        }
+        if (newIdx === drag.currentIdx) return;
+        if (newIdx >= siblings.length) tbody.appendChild(drag.row);
+        else tbody.insertBefore(drag.row, siblings[newIdx]);
+        drag.currentIdx = newIdx;
+      }
+
+      function tickAutoScroll() {
+        if (!drag || !drag.active) return;
+        const rect = scroller.getBoundingClientRect();
+        const edge = 36;
+        let delta = 0;
+        if (drag.lastY < rect.top + edge) {
+          delta = -Math.ceil(((rect.top + edge) - drag.lastY) / 5);
+        } else if (drag.lastY > rect.bottom - edge) {
+          delta = Math.ceil((drag.lastY - (rect.bottom - edge)) / 5);
+        }
+        if (delta !== 0) {
+          scroller.scrollTop += delta;
+          moveRowToY(drag.lastY);
+        }
+        drag.autoScrollRaf = requestAnimationFrame(tickAutoScroll);
+      }
+
+      function activateDrag() {
+        holdTimer = null;
+        if (!drag || drag.active) return;
+        if (document.activeElement && document.activeElement.tagName === 'INPUT') {
+          document.activeElement.blur();
+        }
+        drag.active = true;
+        tbody.classList.add('reordering');
+        drag.row.classList.add('drag-active');
+        if ('vibrate' in navigator) {
+          try { navigator.vibrate(20); } catch { }
+        }
+        drag.autoScrollRaf = requestAnimationFrame(tickAutoScroll);
+      }
+
+      function finishDrag() {
+        clearHoldTimer();
+        if (!drag) return;
+        const { active, row, startIdx, currentIdx } = drag;
+        stopAutoScroll();
+        tbody.classList.remove('reordering');
+        if (row) row.classList.remove('drag-active');
+        drag = null;
+
+        if (active && currentIdx !== startIdx) {
+          const exs = getExercises();
+          if (startIdx >= 0 && startIdx < exs.length && currentIdx >= 0 && currentIdx < exs.length) {
+            const [moved] = exs.splice(startIdx, 1);
+            exs.splice(currentIdx, 0, moved);
+            savePlans();
+            renderTable();
+            autoSaveSession({ createIfMissing: false });
+          }
+        }
+      }
+
+      function beginPending(e, mode, x, y) {
+        const cell = e.target.closest('.td-name');
+        if (!cell) return;
+        const row = cell.closest('tr');
+        if (!row || getExercises().length < 2) return;
+        const idx = [...tbody.children].indexOf(row);
+        if (idx < 0) return;
+
+        clearHoldTimer();
+        drag = {
+          active: false,
+          mode,
+          row,
+          startIdx: idx,
+          currentIdx: idx,
+          startX: x,
+          startY: y,
+          lastY: y,
+          autoScrollRaf: 0
+        };
+        holdTimer = setTimeout(activateDrag, HOLD_MS);
+      }
+
+      tbody.addEventListener('touchstart', (e) => {
+        if (e.touches.length !== 1) { finishDrag(); return; }
+        const t = e.touches[0];
+        beginPending(e, 'touch', t.clientX, t.clientY);
+      }, { passive: true });
+
+      tbody.addEventListener('touchmove', (e) => {
+        if (!drag || drag.mode !== 'touch') return;
+        const t = e.touches[0];
+        if (!t) return;
+        if (!drag.active) {
+          if (Math.hypot(t.clientX - drag.startX, t.clientY - drag.startY) > MOVE_TOLERANCE) {
+            finishDrag();
+          }
+          return;
+        }
+        e.preventDefault();
+        moveRowToY(t.clientY);
+      }, { passive: false });
+
+      tbody.addEventListener('touchend', () => {
+        if (drag && drag.mode === 'touch') finishDrag();
+      });
+      tbody.addEventListener('touchcancel', () => {
+        if (drag && drag.mode === 'touch') finishDrag();
+      });
+
+      tbody.addEventListener('mousedown', (e) => {
+        if (e.button !== 0) return;
+        beginPending(e, 'mouse', e.clientX, e.clientY);
+      });
+      window.addEventListener('mousemove', (e) => {
+        if (!drag || drag.mode !== 'mouse') return;
+        if (!drag.active) {
+          if (Math.hypot(e.clientX - drag.startX, e.clientY - drag.startY) > MOVE_TOLERANCE) {
+            finishDrag();
+          }
+          return;
+        }
+        e.preventDefault();
+        moveRowToY(e.clientY);
+      });
+      window.addEventListener('mouseup', () => {
+        if (drag && drag.mode === 'mouse') finishDrag();
+      });
+
+      scroller.addEventListener('scroll', () => {
+        if (drag && !drag.active) finishDrag();
+      }, { passive: true });
+
+      tbody.addEventListener('contextmenu', (e) => {
+        if (e.target.closest('.td-name')) e.preventDefault();
+      });
+      window.addEventListener('blur', finishDrag);
+    })();
     /* Modifica diretta: niente re-render, così il tap sul campo successivo non va perso */
     function commitField(i, key, inp) {
       const ex = getExercises()[i];
@@ -2216,6 +2416,30 @@
       });
     }
 
+    function parsePositiveNum(v) {
+      const n = parseFloat(String(v ?? '').replace(',', '.'));
+      return Number.isFinite(n) && n > 0 ? n : null;
+    }
+
+    function calcSessionVolume(exercises) {
+      let total = 0;
+      for (const ex of (exercises || [])) {
+        if (!ex) continue;
+        const sets = parsePositiveNum(ex.sets);
+        const reps = parsePositiveNum(ex.repsDone ?? ex.reps);
+        const weight = parsePositiveNum(ex.weight);
+        if (sets != null && reps != null && weight != null) {
+          total += sets * reps * weight;
+        }
+      }
+      return total;
+    }
+
+    function fmtVolume(vol) {
+      const rounded = Math.round(vol * 10) / 10;
+      return rounded.toLocaleString('it-IT', { maximumFractionDigits: 1 });
+    }
+
     function renderHistoryPage() {
       ensureHistoryFiltersInit();
       const sessions = loadSessions();
@@ -2254,6 +2478,8 @@
         const d = new Date(s.ts);
         const date = d.toLocaleDateString('it-IT', { weekday: 'short', day: '2-digit', month: 'short' });
         const time = d.toLocaleTimeString('it-IT', { hour: '2-digit', minute: '2-digit' });
+        const vol = calcSessionVolume(s.exercises);
+        const volHtml = vol > 0 ? ` · <span class="session-card-vol">Vol ${fmtVolume(vol)} kg</span>` : '';
 
         const exRows = s.exercises.map(ex => `
       <div class="session-ex-row">
@@ -2269,7 +2495,7 @@
         <div class="session-card-head">
           <div>
             <div class="session-card-name">${esc(s.planName)}</div>
-            <div class="session-card-date">${date} · ${time}</div>
+            <div class="session-card-date">${date} · ${time}${volHtml}</div>
           </div>
           <button class="session-card-delete" onclick="deleteSession('${s.id}')" title="Elimina">✕</button>
         </div>
