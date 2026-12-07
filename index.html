@@ -839,7 +839,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 4px 16px calc(var(--safe-b) + 0px);
+      padding: 4px 10px calc(var(--safe-b) + 0px);
       background: var(--bg);
       z-index: 100;
       gap: 12px;
@@ -854,6 +854,7 @@
       padding: 4px;
       gap: 2px;
       border: 1px solid var(--sep);
+      max-width: 100%;
     }
 
     /* Singolo tab */
@@ -863,13 +864,14 @@
       align-items: center;
       justify-content: center;
       gap: 2px;
-      padding: 5px 18px;
+      padding: 5px 11px;
       border-radius: 999px;
       border: none;
       background: transparent;
       cursor: pointer;
       transition: background .18s;
-      min-width: 76px;
+      min-width: 66px;
+      flex: 1 1 0;
     }
 
     .tab-item.active {
@@ -1487,6 +1489,449 @@
       margin-top: 2px;
     }
 
+    /* ════════════════════════════════════════
+   PAGINA MESOCICLO
+════════════════════════════════════════ */
+    #page-meso {
+      display: none;
+      flex-direction: column;
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: calc(var(--tab-reserve) + 2px);
+      padding: calc(var(--top-black-h) + 8px) 10px 0;
+      background: var(--bg);
+      z-index: 50;
+      gap: 8px;
+    }
+
+    #page-meso.active {
+      display: flex;
+    }
+
+    #meso-page-head {
+      flex-shrink: 0;
+      padding: 4px 4px 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    #meso-page-title {
+      font-family: var(--f-num);
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: -.01em;
+      color: var(--txt);
+    }
+
+    #meso-body {
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
+      overflow-x: hidden;
+      -webkit-overflow-scrolling: touch;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding-bottom: 6px;
+    }
+
+    #meso-body::-webkit-scrollbar {
+      width: 2px;
+    }
+
+    #meso-body::-webkit-scrollbar-thumb {
+      background: var(--c4);
+      border-radius: 1px;
+    }
+
+    .meso-card {
+      background: var(--c1);
+      border: 1px solid var(--sep);
+      border-radius: var(--r-xl);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+
+    .meso-card-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--txt);
+    }
+
+    .meso-card-sub {
+      font-size: 12px;
+      color: var(--txt3);
+      line-height: 1.4;
+    }
+
+    .meso-dur-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .meso-dur-btn {
+      background: var(--c2);
+      border: 1px solid var(--sep);
+      border-radius: var(--r-m);
+      padding: 12px 6px;
+      color: var(--txt2);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      transition: background .15s, color .15s, border-color .15s;
+    }
+
+    .meso-dur-btn strong {
+      font-family: var(--f-num);
+      font-size: 22px;
+      font-weight: 800;
+      line-height: 1;
+    }
+
+    .meso-dur-btn span {
+      font-size: 10px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: .06em;
+    }
+
+    .meso-dur-btn.active {
+      background: var(--txt);
+      color: #000;
+      border-color: var(--txt);
+    }
+
+    .meso-lbl {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--txt3);
+      margin-bottom: 5px;
+      display: block;
+    }
+
+    .meso-sel,
+    .meso-inp {
+      width: 100%;
+      background: var(--c2);
+      border: 1px solid var(--c3);
+      border-radius: var(--r-m);
+      color: var(--txt);
+      font-size: 14px;
+      padding: 10px 12px;
+      outline: none;
+    }
+
+    .meso-sel {
+      appearance: none;
+      -webkit-appearance: none;
+      padding-right: 34px;
+      background-image:
+        linear-gradient(45deg, transparent 50%, var(--txt3) 50%),
+        linear-gradient(135deg, var(--txt3) 50%, transparent 50%);
+      background-position:
+        calc(100% - 16px) 50%,
+        calc(100% - 11px) 50%;
+      background-size: 6px 6px, 6px 6px;
+      background-repeat: no-repeat;
+    }
+
+    .meso-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: var(--c3);
+      color: var(--txt2);
+      border: 1px solid var(--c4);
+      white-space: nowrap;
+    }
+
+    .meso-badge.done {
+      background: var(--txt);
+      color: #000;
+      border-color: var(--txt);
+    }
+
+    .meso-weeks-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(34px, 1fr));
+      gap: 6px;
+    }
+
+    .meso-week-pill {
+      background: var(--c2);
+      border: 1px solid var(--sep);
+      border-radius: 10px;
+      padding: 7px 4px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+    }
+
+    .meso-week-pill .mw-num {
+      font-family: var(--f-num);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--txt3);
+    }
+
+    .meso-week-pill .mw-dot {
+      font-size: 10px;
+      color: var(--txt3);
+    }
+
+    .meso-week-pill.saved {
+      background: var(--c3);
+      border-color: var(--c5);
+    }
+
+    .meso-week-pill.saved .mw-num,
+    .meso-week-pill.saved .mw-dot {
+      color: var(--txt);
+    }
+
+    .meso-week-pill.current {
+      border-color: var(--txt2);
+    }
+
+    .meso-week-pill.current .mw-num {
+      color: var(--txt);
+    }
+
+    .meso-kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .meso-kpi {
+      background: var(--c2);
+      border: 1px solid var(--sep);
+      border-radius: var(--r-m);
+      padding: 10px 8px;
+      text-align: center;
+    }
+
+    .meso-kpi-val {
+      font-family: var(--f-num);
+      font-size: 19px;
+      font-weight: 800;
+      color: var(--txt);
+    }
+
+    .meso-kpi-lbl {
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: var(--txt3);
+      margin-top: 2px;
+    }
+
+    .meso-chart-wrap {
+      height: 170px;
+      position: relative;
+      width: 100%;
+    }
+
+    .meso-chart-wrap canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .meso-cmp-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .meso-cmp-item {
+      background: var(--c2);
+      border: 1px solid var(--sep);
+      border-radius: var(--r-m);
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .meso-cmp-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .meso-cmp-name {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--txt);
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .meso-cmp-delta {
+      font-family: var(--f-num);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: var(--c3);
+      color: var(--txt2);
+      flex-shrink: 0;
+    }
+
+    .meso-cmp-delta.up {
+      background: var(--txt);
+      color: #000;
+    }
+
+    .meso-cmp-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      color: var(--txt3);
+      gap: 8px;
+    }
+
+    .meso-cmp-bars {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .meso-bar-row {
+      display: grid;
+      grid-template-columns: 28px 1fr auto;
+      align-items: center;
+      gap: 8px;
+      font-size: 10px;
+      color: var(--txt3);
+    }
+
+    .meso-bar-track {
+      height: 6px;
+      background: var(--c1);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .meso-bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: var(--txt3);
+    }
+
+    .meso-bar-fill.end {
+      background: var(--txt);
+    }
+
+    .meso-entry-item {
+      background: var(--c2);
+      border: 1px solid var(--sep);
+      border-radius: var(--r-m);
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .meso-entry-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .meso-entry-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--txt);
+    }
+
+    .meso-entry-meta {
+      font-size: 11px;
+      color: var(--txt3);
+      font-family: var(--f-num);
+    }
+
+    .meso-history-card {
+      background: var(--c1);
+      border-radius: var(--r-l);
+      border: 1px solid var(--c5);
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .meso-history-tag {
+      display: inline-block;
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--txt);
+      color: #000;
+      margin-bottom: 4px;
+    }
+
+    #meso-report-overlay {
+      z-index: 320;
+    }
+
+    .meso-report-sheet {
+      width: 100%;
+      background: var(--bg);
+      border-radius: var(--r-xl) var(--r-xl) 0 0;
+      padding: 14px 12px 16px;
+      transform: translateY(110%);
+      transition: transform .28s cubic-bezier(.32, .72, 0, 1);
+      border-top: 1px solid var(--sep);
+      max-height: 88dvh;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    #meso-report-overlay.open .meso-report-sheet {
+      transform: translateY(0);
+    }
+
+    #meso-report-body {
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
     #toast {
       position: fixed;
       left: 16px;
@@ -1643,6 +2088,17 @@
   </div>
 
   <!-- ══════════════════════════════════
+     PAGINA MESOCICLO
+══════════════════════════════════ -->
+  <div id="page-meso">
+    <div id="meso-page-head">
+      <div id="meso-page-title">Mesociclo</div>
+      <div id="meso-head-right"></div>
+    </div>
+    <div id="meso-body"></div>
+  </div>
+
+  <!-- ══════════════════════════════════
      TAB BAR
 ══════════════════════════════════ -->
   <div id="tab-bar">
@@ -1671,6 +2127,14 @@
           <path d="M3.5 18.49l6-6.01 4 4L22 6.92l-1.41-1.41-7.09 7.97-4-4L2 16.99z" />
         </svg>
         <span>Grafico</span>
+      </button>
+
+      <!-- Tab: Mesociclo -->
+      <button class="tab-item" id="tab-meso" onclick="switchTab('meso')">
+        <svg viewBox="0 0 24 24">
+          <path d="M19 4h-1V2h-2v2H8V2H6v2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 16H5V9h14v11zM7 11h5v5H7v-5z" />
+        </svg>
+        <span>Mesociclo</span>
       </button>
 
     </div>
@@ -2222,6 +2686,7 @@
       const now = Date.now();
       const sessions = loadSessions();
       const idx = findTodaySessionIndex(sessions, plan.id, now);
+      let savedSession = null;
 
       if (idx >= 0) {
         const updated = {
@@ -2232,20 +2697,24 @@
         };
         sessions.splice(idx, 1);
         sessions.unshift(updated);
+        savedSession = updated;
       } else if (createIfMissing) {
-        sessions.unshift({
+        const created = {
           id: uid(),
           ts: now,
           planId: plan.id,
           planName: plan.name,
           exercises: exercises.map(ex => ({ ...ex }))
-        });
+        };
+        sessions.unshift(created);
         if (sessions.length > 50) sessions.length = 50;
+        savedSession = created;
       } else {
         return;
       }
 
       saveSessions(sessions);
+      syncActiveMesocycle(savedSession);
       setSaveState('saved');
     }
 
@@ -2304,17 +2773,21 @@
       const app = document.getElementById('app');
       const pageHist = document.getElementById('page-history');
       const pageCharts = document.getElementById('page-charts');
+      const pageMeso = document.getElementById('page-meso');
       const tabHome = document.getElementById('tab-home');
       const tabHistory = document.getElementById('tab-history');
       const tabCharts = document.getElementById('tab-charts');
+      const tabMeso = document.getElementById('tab-meso');
 
       // Reset tutto
       app.style.display = 'none';
       pageHist.classList.remove('active');
       pageCharts.classList.remove('active');
+      pageMeso.classList.remove('active');
       tabHome.classList.remove('active');
       tabHistory.classList.remove('active');
       tabCharts.classList.remove('active');
+      tabMeso.classList.remove('active');
 
       if (tab === 'home') {
         app.style.display = 'flex';
@@ -2327,6 +2800,10 @@
         pageCharts.classList.add('active');
         tabCharts.classList.add('active');
         renderChartsPage();
+      } else if (tab === 'meso') {
+        pageMeso.classList.add('active');
+        tabMeso.classList.add('active');
+        renderMesoPage();
       }
     }
 
@@ -2376,15 +2853,22 @@
       renderHistoryPage();
     }
 
-    function populateHistoryFilterOptions(sessions) {
+    function populateHistoryFilterOptions(sessions, mesos = []) {
       const planSel = document.getElementById('hf-plan');
       const exSel = document.getElementById('hf-ex');
       if (!planSel || !exSel) return;
 
-      const plans = uniqueSorted(sessions.map(s => s.planName));
-      const exNames = uniqueSorted(
-        sessions.flatMap(s => (s.exercises || []).map(ex => ex && ex.name))
-      );
+      const plans = uniqueSorted([
+        ...sessions.map(s => s.planName),
+        ...mesos.flatMap(m => [
+          m.planId ? m.planName : '',
+          ...(m.entries || []).map(e => e.planName)
+        ])
+      ]);
+      const exNames = uniqueSorted([
+        ...sessions.flatMap(s => (s.exercises || []).map(ex => ex && ex.name)),
+        ...mesos.flatMap(m => (m.entries || []).flatMap(e => (e.exercises || []).map(ex => ex && ex.name)))
+      ]);
 
       const prevPlan = planSel.value;
       const prevEx = exSel.value;
@@ -2411,6 +2895,33 @@
           const inPlan = norm(s.planName).includes(q);
           const inEx = (s.exercises || []).some(e => norm(e && e.name).includes(q));
           if (!inPlan && !inEx) return false;
+        }
+        return true;
+      });
+    }
+
+    function filterMesos(mesos) {
+      const q = norm(historyFilters.q);
+      const plan = historyFilters.plan;
+      const ex = historyFilters.ex;
+
+      return mesos.filter(m => {
+        const entries = m.entries || [];
+        if (plan) {
+          const matchesPlan = (m.planId && m.planName === plan) || entries.some(e => e.planName === plan);
+          if (!matchesPlan) return false;
+        }
+        if (ex) {
+          const hasEx = entries.some(e => (e.exercises || []).some(x => x && x.name === ex));
+          if (!hasEx) return false;
+        }
+        if (q) {
+          const inName = norm(m.name).includes(q) || norm(m.planName).includes(q);
+          const inEntries = entries.some(e =>
+            norm(e.planName).includes(q) ||
+            (e.exercises || []).some(x => norm(x && x.name).includes(q))
+          );
+          if (!inName && !inEntries) return false;
         }
         return true;
       });
@@ -2443,16 +2954,21 @@
     function renderHistoryPage() {
       ensureHistoryFiltersInit();
       const sessions = loadSessions();
+      const mesos = loadMesoHistory();
       const list = document.getElementById('history-page-list');
       const count = document.getElementById('history-count');
 
-      populateHistoryFilterOptions(sessions);
-      const filtered = filterSessions(sessions);
-      count.textContent = sessions.length > 0
-        ? `${filtered.length}/${sessions.length} session${sessions.length === 1 ? 'e' : 'i'}`
+      populateHistoryFilterOptions(sessions, mesos);
+      const filteredSessions = filterSessions(sessions);
+      const filteredMesos = filterMesos(mesos);
+      const totalAll = sessions.length + mesos.length;
+      const totalFiltered = filteredSessions.length + filteredMesos.length;
+
+      count.textContent = totalAll > 0
+        ? `${totalFiltered}/${totalAll} record`
         : '';
 
-      if (sessions.length === 0) {
+      if (totalAll === 0) {
         list.innerHTML = `
       <div class="history-page-empty">
         <svg width="48" height="48" viewBox="0 0 24 24" fill="currentColor">
@@ -2463,7 +2979,7 @@
         return;
       }
 
-      if (filtered.length === 0) {
+      if (totalFiltered === 0) {
         list.innerHTML = `
       <div class="history-page-empty">
         <svg width="48" height="48" viewBox="0 0 24 24" fill="currentColor">
@@ -2474,7 +2990,45 @@
         return;
       }
 
-      list.innerHTML = filtered.map((s) => {
+      const items = [
+        ...filteredMesos.map(m => ({ kind: 'meso', ts: m.ts || m.completedAt || m.createdAt, data: m })),
+        ...filteredSessions.map(s => ({ kind: 'session', ts: s.ts, data: s }))
+      ].sort((a, b) => b.ts - a.ts);
+
+      list.innerHTML = items.map((item) => {
+        if (item.kind === 'meso') {
+          const m = item.data;
+          const entries = m.entries || [];
+          const first = entries[0];
+          const last = entries[entries.length - 1];
+          const firstDate = first ? new Date(first.ts).toLocaleDateString('it-IT', { day: '2-digit', month: 'short' }) : '';
+          const lastDate = last ? new Date(last.ts).toLocaleDateString('it-IT', { day: '2-digit', month: 'short' }) : '';
+          const firstVol = first ? calcSessionVolume(first.exercises) : 0;
+          const lastVol = last ? calcSessionVolume(last.exercises) : 0;
+          const pct = firstVol > 0 ? ((lastVol - firstVol) / firstVol) * 100 : null;
+          const pctTxt = pct != null ? ` (${pct >= 0 ? '+' : ''}${pct.toFixed(1)}%)` : '';
+          const volLine = entries.length >= 2 && (firstVol > 0 || lastVol > 0)
+            ? `Vol ${fmtVolume(firstVol)} → ${fmtVolume(lastVol)} kg${pctTxt}`
+            : (lastVol > 0 ? `Vol ${fmtVolume(lastVol)} kg` : 'Nessun volume');
+
+          return `
+      <div class="meso-history-card" id="mc-${m.id}">
+        <div class="session-card-head">
+          <div>
+            <span class="meso-history-tag">Mesociclo · ${m.weeks} settimane</span>
+            <div class="session-card-name">${esc(m.name || `Mesociclo ${m.weeks} settimane`)}</div>
+            <div class="session-card-date">${firstDate && lastDate ? `${firstDate} – ${lastDate} · ` : ''}${entries.length}/${m.weeks} sett. · <span class="session-card-vol">${volLine}</span></div>
+          </div>
+          <button class="session-card-delete" onclick="deleteMesoHistory('${m.id}')" title="Elimina">✕</button>
+        </div>
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
+          <span style="font-size:11px;color:var(--txt3)">${esc(m.planName || 'Tutte le schede')}</span>
+          <button class="btn btn-ghost btn-xs" onclick="openMesoReport('${m.id}')">Confronto progressi</button>
+        </div>
+      </div>`;
+        }
+
+        const s = item.data;
         const d = new Date(s.ts);
         const date = d.toLocaleDateString('it-IT', { weekday: 'short', day: '2-digit', month: 'short' });
         const time = d.toLocaleTimeString('it-IT', { hour: '2-digit', minute: '2-digit' });
@@ -2829,7 +3383,576 @@
     // Ridisegna al resize
     window.addEventListener('resize', () => {
       if (currentTab === 'charts') renderChartsPage();
+      if (currentTab === 'meso') renderMesoPage();
+      if (activeMesoReportId) {
+        const m = loadMesoHistory().find(x => x.id === activeMesoReportId);
+        if (m) drawMesoBarChart('meso-report-canvas', m);
+      }
     });
+
+    /* ════════════════════════════════════════
+       PAGINA MESOCICLO
+    ════════════════════════════════════════ */
+    const LS_MESO_ACTIVE = 'gymhub_v1_meso_active';
+    const LS_MESO_HISTORY = 'gymhub_v1_meso_history';
+    let mesoSetupWeeks = 4;
+    let activeMesoReportId = null;
+
+    function loadActiveMeso() {
+      try { return JSON.parse(localStorage.getItem(LS_MESO_ACTIVE)); }
+      catch { return null; }
+    }
+    function saveActiveMeso(meso) {
+      if (!meso) localStorage.removeItem(LS_MESO_ACTIVE);
+      else localStorage.setItem(LS_MESO_ACTIVE, JSON.stringify(meso));
+    }
+    function loadMesoHistory() {
+      try { return JSON.parse(localStorage.getItem(LS_MESO_HISTORY)) || []; }
+      catch { return []; }
+    }
+    function saveMesoHistory(list) {
+      localStorage.setItem(LS_MESO_HISTORY, JSON.stringify(list));
+    }
+
+    function startOfLocalDay(ts) {
+      const d = new Date(ts);
+      return new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime();
+    }
+
+    function calcMesoWeek(anchorTs, ts) {
+      const days = Math.max(0, Math.round((startOfLocalDay(ts) - startOfLocalDay(anchorTs)) / 86400000));
+      return Math.floor(days / 7) + 1;
+    }
+
+    function upsertMesoHistory(meso) {
+      if (!meso || !meso.entries || meso.entries.length === 0) return;
+      const list = loadMesoHistory();
+      const snapshot = {
+        ...meso,
+        entries: meso.entries.map(e => ({
+          ...e,
+          exercises: (e.exercises || []).map(ex => ({ ...ex }))
+        }))
+      };
+      const idx = list.findIndex(m => m.id === meso.id);
+      if (idx >= 0) list[idx] = snapshot;
+      else list.unshift(snapshot);
+      if (list.length > 30) list.length = 30;
+      saveMesoHistory(list);
+    }
+
+    function finalizeMesocycle(meso) {
+      if (!meso) return null;
+      const lastEntry = meso.entries[meso.entries.length - 1];
+      meso.completedAt = meso.completedAt || Date.now();
+      meso.ts = lastEntry ? lastEntry.ts : meso.completedAt;
+      saveActiveMeso(meso);
+      if (meso.entries.length > 0) upsertMesoHistory(meso);
+      return meso;
+    }
+
+    function checkMesoExpiry() {
+      const meso = loadActiveMeso();
+      if (!meso || meso.completedAt || meso.anchorTs == null) return meso;
+      const currentWeek = calcMesoWeek(meso.anchorTs, Date.now());
+      if (currentWeek > meso.weeks) {
+        return finalizeMesocycle(meso);
+      }
+      return meso;
+    }
+
+    function syncActiveMesocycle(session) {
+      if (!session) return;
+      const meso = loadActiveMeso();
+      if (!meso) return;
+
+      if (meso.completedAt) {
+        const lastEntry = meso.entries[meso.entries.length - 1];
+        if (lastEntry && lastEntry.sessionId === session.id) {
+          lastEntry.ts = session.ts;
+          lastEntry.planName = session.planName;
+          lastEntry.exercises = session.exercises.map(ex => ({ ...ex }));
+          meso.ts = session.ts;
+          saveActiveMeso(meso);
+          upsertMesoHistory(meso);
+          if (currentTab === 'meso') renderMesoPage();
+        }
+        return;
+      }
+
+      if (meso.planId && session.planId !== meso.planId) return;
+      if (meso.anchorTs == null) meso.anchorTs = session.ts;
+
+      const week = calcMesoWeek(meso.anchorTs, session.ts);
+      if (week > meso.weeks) {
+        finalizeMesocycle(meso);
+        if (currentTab === 'meso') renderMesoPage();
+        return;
+      }
+
+      const existing = meso.entries.find(e => e.week === week);
+      if (!existing) {
+        meso.entries.push({
+          week,
+          sessionId: session.id,
+          ts: session.ts,
+          planId: session.planId,
+          planName: session.planName,
+          exercises: session.exercises.map(ex => ({ ...ex }))
+        });
+        meso.entries.sort((a, b) => a.week - b.week);
+      } else if (existing.sessionId === session.id) {
+        existing.ts = session.ts;
+        existing.planName = session.planName;
+        existing.exercises = session.exercises.map(ex => ({ ...ex }));
+      } else {
+        // Settimana già registrata da una sessione precedente
+        return;
+      }
+
+      if (week === meso.weeks) {
+        finalizeMesocycle(meso);
+      } else {
+        saveActiveMeso(meso);
+      }
+      if (currentTab === 'meso') renderMesoPage();
+    }
+
+    function selectMesoWeeks(w) {
+      mesoSetupWeeks = w;
+      document.querySelectorAll('.meso-dur-btn').forEach(btn => {
+        btn.classList.toggle('active', Number(btn.dataset.weeks) === w);
+      });
+    }
+
+    function startMesocycle() {
+      const sel = document.getElementById('meso-plan-select');
+      const nameInp = document.getElementById('meso-name-inp');
+      const planId = sel ? sel.value : '';
+      const planObj = plans.find(p => p.id === planId);
+      const planName = planObj ? planObj.name : 'Tutte le schede';
+      const customName = nameInp ? nameInp.value.trim() : '';
+
+      const meso = {
+        id: uid(),
+        name: customName || `Mesociclo ${mesoSetupWeeks} settimane`,
+        weeks: mesoSetupWeeks,
+        planId,
+        planName,
+        createdAt: Date.now(),
+        anchorTs: null,
+        entries: [],
+        completedAt: null,
+        ts: null
+      };
+      saveActiveMeso(meso);
+      renderMesoPage();
+      showToast(`Mesociclo ${mesoSetupWeeks} settimane avviato`);
+    }
+
+    function completeMesocycleNow() {
+      const meso = loadActiveMeso();
+      if (!meso) return;
+      finalizeMesocycle(meso);
+      renderMesoPage();
+      showToast('Mesociclo salvato nello storico');
+    }
+
+    function cancelActiveMeso() {
+      const prev = loadActiveMeso();
+      if (!prev) return;
+      saveActiveMeso(null);
+      renderMesoPage();
+      showToast('Mesociclo annullato', () => {
+        saveActiveMeso(prev);
+        renderMesoPage();
+      });
+    }
+
+    function resetActiveMeso() {
+      saveActiveMeso(null);
+      renderMesoPage();
+    }
+
+    function buildMesoComparison(meso) {
+      const entries = [...(meso.entries || [])].sort((a, b) => a.week - b.week);
+      const map = new Map();
+
+      entries.forEach(entry => {
+        (entry.exercises || []).forEach(ex => {
+          if (!ex || !ex.name) return;
+          const sets = parsePositiveNum(ex.sets);
+          const reps = parsePositiveNum(ex.repsDone ?? ex.reps);
+          const weight = parsePositiveNum(ex.weight);
+          const vol = (sets != null && reps != null && weight != null) ? (sets * reps * weight) : null;
+          const snap = {
+            week: entry.week,
+            sets: ex.sets ?? '—',
+            reps: ex.repsDone ?? ex.reps ?? '—',
+            weight: ex.weight ?? '—',
+            weightNum: weight,
+            vol
+          };
+          if (!map.has(ex.name)) map.set(ex.name, { name: ex.name, first: snap, last: snap, count: 1 });
+          else {
+            const rec = map.get(ex.name);
+            rec.last = snap;
+            rec.count++;
+          }
+        });
+      });
+
+      return [...map.values()];
+    }
+
+    function renderMesoDashboardHTML(meso, canvasId, showResetBtn = false) {
+      const entries = [...(meso.entries || [])].sort((a, b) => a.week - b.week);
+      if (entries.length === 0) {
+        return `
+      <div class="meso-card">
+        <div class="meso-card-title">${esc(meso.name)}</div>
+        <div class="meso-card-sub">Il periodo di ${meso.weeks} settimane si è concluso senza sessioni registrate.</div>
+        ${showResetBtn ? `<button class="btn btn-accent btn-md" onclick="resetActiveMeso()">Nuovo mesociclo</button>` : ''}
+      </div>`;
+      }
+
+      const first = entries[0];
+      const last = entries[entries.length - 1];
+      const firstVol = calcSessionVolume(first.exercises);
+      const lastVol = calcSessionVolume(last.exercises);
+      const volDiff = lastVol - firstVol;
+      const pct = firstVol > 0 ? (volDiff / firstVol) * 100 : null;
+      const pctStr = pct != null ? `${pct >= 0 ? '+' : ''}${pct.toFixed(1)}%` : '—';
+
+      const d1 = new Date(first.ts).toLocaleDateString('it-IT', { day: '2-digit', month: 'short' });
+      const d2 = new Date(last.ts).toLocaleDateString('it-IT', { day: '2-digit', month: 'short' });
+      const cmpList = buildMesoComparison(meso);
+
+      const cmpHtml = cmpList.map(item => {
+        const w1 = item.first.weightNum;
+        const w2 = item.last.weightNum;
+        const v1 = item.first.vol;
+        const v2 = item.last.vol;
+
+        let badgeText = 'stabile';
+        let isUp = false;
+        if (w1 != null && w2 != null && w2 !== w1) {
+          const dw = Math.round((w2 - w1) * 10) / 10;
+          badgeText = `${dw > 0 ? '+' : ''}${dw} kg`;
+          isUp = dw > 0;
+        } else if (v1 != null && v2 != null && v1 > 0 && v2 !== v1) {
+          const dv = ((v2 - v1) / v1) * 100;
+          badgeText = `${dv > 0 ? '+' : ''}${dv.toFixed(0)}% vol`;
+          isUp = dv > 0;
+        }
+
+        const base1 = v1 != null ? v1 : (w1 != null ? w1 : 0);
+        const base2 = v2 != null ? v2 : (w2 != null ? w2 : 0);
+        const maxBar = Math.max(base1, base2, 1);
+        const p1 = Math.max(6, Math.round((base1 / maxBar) * 100));
+        const p2 = Math.max(6, Math.round((base2 / maxBar) * 100));
+
+        const lbl1 = `${esc(item.first.sets)}×${esc(item.first.reps)}${item.first.weight !== '—' ? ' · ' + esc(item.first.weight) + 'kg' : ''}`;
+        const lbl2 = `${esc(item.last.sets)}×${esc(item.last.reps)}${item.last.weight !== '—' ? ' · ' + esc(item.last.weight) + 'kg' : ''}`;
+
+        return `
+      <div class="meso-cmp-item">
+        <div class="meso-cmp-top">
+          <div class="meso-cmp-name">${esc(item.name)}</div>
+          <span class="meso-cmp-delta${isUp ? ' up' : ''}">${badgeText}</span>
+        </div>
+        <div class="meso-cmp-bars">
+          <div class="meso-bar-row">
+            <span>S${item.first.week}</span>
+            <div class="meso-bar-track"><div class="meso-bar-fill" style="width:${p1}%"></div></div>
+            <span>${lbl1}</span>
+          </div>
+          <div class="meso-bar-row">
+            <span>S${item.last.week}</span>
+            <div class="meso-bar-track"><div class="meso-bar-fill end" style="width:${p2}%"></div></div>
+            <span style="color:var(--txt);font-weight:600">${lbl2}</span>
+          </div>
+        </div>
+      </div>`;
+      }).join('');
+
+      return `
+      <div class="meso-card">
+        <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:8px">
+          <div>
+            <div class="meso-card-title">${esc(meso.name)}</div>
+            <div class="meso-card-sub">${esc(meso.planName || 'Tutte le schede')} · ${d1} – ${d2}</div>
+          </div>
+          <span class="meso-badge done">✓ Salvato</span>
+        </div>
+        <div class="meso-kpi-grid">
+          <div class="meso-kpi">
+            <div class="meso-kpi-val">${fmtVolume(firstVol)}<small style="font-size:10px;color:var(--txt3)"> kg</small></div>
+            <div class="meso-kpi-lbl">Inizio (S${first.week})</div>
+          </div>
+          <div class="meso-kpi">
+            <div class="meso-kpi-val">${fmtVolume(lastVol)}<small style="font-size:10px;color:var(--txt3)"> kg</small></div>
+            <div class="meso-kpi-lbl">Fine (S${last.week})</div>
+          </div>
+          <div class="meso-kpi">
+            <div class="meso-kpi-val">${pctStr}</div>
+            <div class="meso-kpi-lbl">Var. Volume</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="meso-card">
+        <div style="display:flex;align-items:center;justify-content:space-between">
+          <div class="meso-card-title" style="font-size:14px">Andamento settimanale</div>
+          <span style="font-size:11px;color:var(--txt3)">${entries.length}/${meso.weeks} settimane</span>
+        </div>
+        <div class="meso-chart-wrap">
+          <canvas id="${canvasId}"></canvas>
+        </div>
+      </div>
+
+      <div class="meso-card">
+        <div class="meso-card-title" style="font-size:14px">Confronto esercizi (S${first.week} vs S${last.week})</div>
+        <div class="meso-cmp-list">${cmpHtml}</div>
+      </div>
+
+      ${showResetBtn ? `<button class="btn btn-accent btn-md" style="flex-shrink:0" onclick="resetActiveMeso()">Inizia nuovo mesociclo</button>` : ''}`;
+    }
+
+    function drawMesoBarChart(canvasId, meso) {
+      const canvas = document.getElementById(canvasId);
+      if (!canvas || !canvas.parentElement) return;
+      const rect = canvas.parentElement.getBoundingClientRect();
+      if (rect.width <= 0 || rect.height <= 0) return;
+
+      const dpr = window.devicePixelRatio || 1;
+      canvas.width = rect.width * dpr;
+      canvas.height = rect.height * dpr;
+      const ctx = canvas.getContext('2d');
+      ctx.scale(dpr, dpr);
+
+      const W = rect.width;
+      const H = rect.height;
+      const pad = { top: 24, right: 8, bottom: 24, left: 8 };
+      const plotW = W - pad.left - pad.right;
+      const plotH = H - pad.top - pad.bottom;
+
+      const byWeek = new Map((meso.entries || []).map(e => [e.week, calcSessionVolume(e.exercises)]));
+      const weeks = Array.from({ length: meso.weeks }, (_, i) => ({
+        week: i + 1,
+        has: byWeek.has(i + 1),
+        vol: byWeek.get(i + 1) || 0
+      }));
+
+      const maxVol = Math.max(...weeks.map(w => w.vol), 1);
+      const slotW = plotW / weeks.length;
+      const barW = Math.min(34, Math.max(12, slotW * 0.56));
+
+      ctx.strokeStyle = 'rgba(255,255,255,.06)';
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(pad.left, pad.top + plotH);
+      ctx.lineTo(W - pad.right, pad.top + plotH);
+      ctx.stroke();
+
+      weeks.forEach((w, i) => {
+        const cx = pad.left + slotW * i + slotW / 2;
+        const x = cx - barW / 2;
+        const barH = w.has ? Math.max(6, (w.vol / maxVol) * plotH) : 4;
+        const y = pad.top + plotH - barH;
+        const isLastSaved = w.has && w.week === Math.max(...(meso.entries || []).map(e => e.week));
+
+        ctx.fillStyle = !w.has
+          ? 'rgba(255,255,255,.08)'
+          : (isLastSaved ? '#f2f2f2' : 'rgba(242,242,242,.42)');
+
+        ctx.beginPath();
+        const r = Math.min(6, barW / 2, barH / 2);
+        ctx.moveTo(x + r, y);
+        ctx.lineTo(x + barW - r, y);
+        ctx.quadraticCurveTo(x + barW, y, x + barW, y + r);
+        ctx.lineTo(x + barW, pad.top + plotH);
+        ctx.lineTo(x, pad.top + plotH);
+        ctx.lineTo(x, y + r);
+        ctx.quadraticCurveTo(x, y, x + r, y);
+        ctx.closePath();
+        ctx.fill();
+
+        if (w.has && w.vol > 0) {
+          ctx.fillStyle = isLastSaved ? '#f2f2f2' : 'rgba(242,242,242,.65)';
+          ctx.font = '700 10px Barlow Condensed, system-ui, sans-serif';
+          ctx.textAlign = 'center';
+          const shortVol = w.vol >= 1000 ? `${(w.vol / 1000).toFixed(1)}k` : `${Math.round(w.vol)}`;
+          ctx.fillText(shortVol, cx, y - 6);
+        }
+
+        ctx.fillStyle = w.has ? 'rgba(242,242,242,.7)' : 'rgba(242,242,242,.28)';
+        ctx.font = '700 10px Barlow Condensed, system-ui, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText(`S${w.week}`, cx, H - 6);
+      });
+    }
+
+    function renderMesoPage() {
+      const meso = checkMesoExpiry();
+      const body = document.getElementById('meso-body');
+      const headRight = document.getElementById('meso-head-right');
+      if (!body || !headRight) return;
+
+      if (!meso) {
+        headRight.innerHTML = '';
+        const history = loadMesoHistory();
+        const planOpts = `<option value="">Tutte le schede</option>` +
+          plans.map(p => `<option value="${esc(p.id)}">${esc(p.name)}</option>`).join('');
+
+        const pastHtml = history.length > 0 ? `
+      <div class="meso-card">
+        <div class="meso-card-title" style="font-size:14px">Mesocicli completati (${history.length})</div>
+        <div class="meso-cmp-list">
+          ${history.slice(0, 5).map(m => {
+            const entries = m.entries || [];
+            const v1 = entries[0] ? calcSessionVolume(entries[0].exercises) : 0;
+            const v2 = entries[entries.length - 1] ? calcSessionVolume(entries[entries.length - 1].exercises) : 0;
+            return `
+            <div class="meso-entry-item" onclick="openMesoReport('${m.id}')" style="cursor:pointer">
+              <div class="meso-entry-head">
+                <div class="meso-entry-title">${esc(m.name)}</div>
+                <span class="meso-entry-meta">${m.weeks} sett.</span>
+              </div>
+              <div class="meso-entry-meta">${esc(m.planName || 'Tutte le schede')} · ${entries.length >= 2 ? `Vol ${fmtVolume(v1)} → ${fmtVolume(v2)} kg` : `${entries.length}/${m.weeks} sessioni`}</div>
+            </div>`;
+          }).join('')}
+        </div>
+      </div>` : '';
+
+        body.innerHTML = `
+      <div class="meso-card">
+        <div>
+          <div class="meso-card-title">Avvia un mesociclo</div>
+          <div class="meso-card-sub">Scegli la durata. La prima sessione salvata avvia la Settimana 1, poi viene registrata 1 sessione a settimana fino alla dashboard finale.</div>
+        </div>
+        <div>
+          <span class="meso-lbl">Periodo</span>
+          <div class="meso-dur-grid">
+            <button type="button" class="meso-dur-btn${mesoSetupWeeks === 4 ? ' active' : ''}" data-weeks="4" onclick="selectMesoWeeks(4)"><strong>4</strong><span>Settimane</span></button>
+            <button type="button" class="meso-dur-btn${mesoSetupWeeks === 6 ? ' active' : ''}" data-weeks="6" onclick="selectMesoWeeks(6)"><strong>6</strong><span>Settimane</span></button>
+            <button type="button" class="meso-dur-btn${mesoSetupWeeks === 8 ? ' active' : ''}" data-weeks="8" onclick="selectMesoWeeks(8)"><strong>8</strong><span>Settimane</span></button>
+          </div>
+        </div>
+        <div>
+          <label class="meso-lbl" for="meso-plan-select">Scheda monitorata</label>
+          <select id="meso-plan-select" class="meso-sel">${planOpts}</select>
+        </div>
+        <div>
+          <label class="meso-lbl" for="meso-name-inp">Nome (opzionale)</label>
+          <input id="meso-name-inp" class="meso-inp" type="text" placeholder="es. Blocco Forza / Ipertrofia" autocomplete="off" />
+        </div>
+        <button type="button" class="btn btn-accent btn-md" onclick="startMesocycle()">Avvia mesociclo</button>
+      </div>
+      ${pastHtml}`;
+        return;
+      }
+
+      if (meso.completedAt) {
+        headRight.innerHTML = `<button class="btn btn-ghost btn-xs" onclick="resetActiveMeso()">Nuovo</button>`;
+        body.innerHTML = renderMesoDashboardHTML(meso, 'meso-bar-canvas', true);
+        requestAnimationFrame(() => requestAnimationFrame(() => drawMesoBarChart('meso-bar-canvas', meso)));
+        return;
+      }
+
+      // Mesociclo in corso
+      const currentWeek = meso.anchorTs != null ? Math.min(meso.weeks, calcMesoWeek(meso.anchorTs, Date.now())) : 1;
+      const savedMap = new Map((meso.entries || []).map(e => [e.week, e]));
+      headRight.innerHTML = meso.entries.length >= 2
+        ? `<button class="btn btn-ghost btn-xs" onclick="completeMesocycleNow()">Termina ora</button>`
+        : `<button class="btn btn-red btn-xs" onclick="cancelActiveMeso()">Annulla</button>`;
+
+      const weekPills = Array.from({ length: meso.weeks }, (_, i) => {
+        const w = i + 1;
+        const has = savedMap.has(w);
+        const isCur = meso.anchorTs != null && w === currentWeek && !has;
+        const cls = has ? 'saved' : (isCur ? 'current' : '');
+        const sym = has ? '✓' : (isCur ? '●' : '·');
+        return `<div class="meso-week-pill ${cls}"><span class="mw-num">S${w}</span><span class="mw-dot">${sym}</span></div>`;
+      }).join('');
+
+      const entriesHtml = meso.entries.length === 0
+        ? `<div class="meso-card-sub">In attesa della prima sessione: modifica una cella o avvia il timer in Allenamento per registrare la Settimana 1.</div>`
+        : [...meso.entries].sort((a, b) => b.week - a.week).map(e => {
+          const d = new Date(e.ts).toLocaleDateString('it-IT', { weekday: 'short', day: '2-digit', month: 'short' });
+          const vol = calcSessionVolume(e.exercises);
+          return `
+          <div class="meso-entry-item">
+            <div class="meso-entry-head">
+              <div class="meso-entry-title">Settimana ${e.week} · ${esc(e.planName)}</div>
+              <div class="meso-entry-meta">${d}</div>
+            </div>
+            <div class="meso-entry-meta">${e.exercises.length} esercizi${vol > 0 ? ` · Vol ${fmtVolume(vol)} kg` : ''}</div>
+          </div>`;
+        }).join('');
+
+      const statusText = meso.anchorTs == null
+        ? `In attesa 1ª sessione`
+        : `Settimana ${currentWeek} / ${meso.weeks}`;
+
+      body.innerHTML = `
+      <div class="meso-card">
+        <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:8px">
+          <div>
+            <div class="meso-card-title">${esc(meso.name)}</div>
+            <div class="meso-card-sub">${esc(meso.planName || 'Tutte le schede')} · ${meso.entries.length}/${meso.weeks} sessioni salvate</div>
+          </div>
+          <span class="meso-badge">${statusText}</span>
+        </div>
+        <div class="meso-weeks-row">${weekPills}</div>
+        ${meso.entries.length >= 2
+          ? `<div style="display:flex;justify-content:flex-end"><button class="btn btn-outline btn-xs" onclick="completeMesocycleNow()">Chiudi e vedi dashboard</button></div>`
+          : (meso.entries.length === 1 ? `<div style="display:flex;justify-content:flex-end"><button class="btn btn-outline btn-xs" onclick="cancelActiveMeso()">Annulla mesociclo</button></div>` : '')}
+      </div>
+
+      <div class="meso-card">
+        <div class="meso-card-title" style="font-size:14px">Sessioni settimanali</div>
+        <div class="meso-cmp-list">${entriesHtml}</div>
+      </div>`;
+    }
+
+    function openMesoReport(id) {
+      const m = loadMesoHistory().find(x => x.id === id);
+      if (!m) return;
+      activeMesoReportId = id;
+      document.getElementById('meso-report-title').textContent = m.name || 'Report Mesociclo';
+      document.getElementById('meso-report-body').innerHTML = renderMesoDashboardHTML(m, 'meso-report-canvas', false);
+      document.getElementById('meso-report-overlay').classList.add('open');
+      requestAnimationFrame(() => requestAnimationFrame(() => drawMesoBarChart('meso-report-canvas', m)));
+    }
+
+    function closeMesoReport() {
+      activeMesoReportId = null;
+      document.getElementById('meso-report-overlay').classList.remove('open');
+    }
+
+    function handleMesoReportOverlay(e) {
+      if (e.target === document.getElementById('meso-report-overlay')) closeMesoReport();
+    }
+
+    function deleteMesoHistory(id) {
+      const list = loadMesoHistory();
+      const idx = list.findIndex(m => m.id === id);
+      if (idx < 0) return;
+      const [removed] = list.splice(idx, 1);
+      saveMesoHistory(list);
+      renderHistoryPage();
+      if (currentTab === 'meso') renderMesoPage();
+      showToast('Mesociclo eliminato', () => {
+        const now = loadMesoHistory();
+        now.splice(idx, 0, removed);
+        saveMesoHistory(now);
+        renderHistoryPage();
+        if (currentTab === 'meso') renderMesoPage();
+      });
+    }
+
+    checkMesoExpiry();
 
     /* ════════════════════════════════════════
        BLOCCO 2 — TIMER
@@ -3008,6 +4131,20 @@
         <button class="btn btn-ghost btn-xs" onclick="closeHistorySheet()">Chiudi</button>
       </div>
       <div class="history-list" id="history-list"></div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════
+     OVERLAY — Report Mesociclo storico
+══════════════════════════════════ -->
+  <div class="overlay" id="meso-report-overlay" onclick="handleMesoReportOverlay(event)">
+    <div class="meso-report-sheet">
+      <div class="sheet-handle" style="margin-bottom:2px"></div>
+      <div style="display:flex;align-items:center;justify-content:space-between;padding:0 4px">
+        <div class="plans-title" id="meso-report-title">Report Mesociclo</div>
+        <button class="btn btn-ghost btn-xs" onclick="closeMesoReport()">Chiudi</button>
+      </div>
+      <div id="meso-report-body"></div>
     </div>
   </div>
 
